@@ -6,6 +6,7 @@ const t=(cn,eng)=>en?eng:cn;
 const x=(id,v)=>$(id).textContent=v;
 const fieldIDs=['batch','rates','asset','dp','lines'];
 const msgs={
+ STABLE_DP:['稳定币结算小数位不能超过 6。','Choose at most 6 places for stablecoins.'],
  ID:['行号无效','Invalid ID'],DUP:['行号重复','Duplicate ID'],DATE:['日期无效','Bad date'],USD:['美元金额无效','Invalid USD'],DRAFT:['数量或精度无效','Invalid amount / precision'],
  LOW:['少付','Short'],HIGH:['多付','Excess'],MONTH:['月份不符','Wrong month'],ROUNDS_ZERO:['舍入为零','Rounds to zero'],
  BATCH:['批次月份应为 YYYY-MM','Batch must be YYYY-MM'],COLUMNS:['列数或分隔符有误，请按示例粘贴。','Column or delimiter error. Use the sample layout.'],
@@ -22,6 +23,7 @@ const setLang=()=>{
 function example(which){
  if(mode==='custom'&&$('lines').value.trim()&&!confirm(t('将用示例覆盖当前输入，继续吗？','Replace the current rows with a sample?')))return;
  revision++; x('sourceNote','');
+ lastAsset=which==='eth'?'ETH':'RPL';
  const eth=which==='eth',fix=which==='fixed';
  const data=eth?{batch:'2026-11',asset:'ETH',dp:18,rates:'month,rate\n2026-10,2500\n2026-11,2000',
  lines:'id,date,usd,draft\nA1,2026-11-08,100,0.049999999999999999\nA2,2026-11-08,50,0.025000000000000001\nA3,2026-11-08,25,0.0125'}:
@@ -136,5 +138,18 @@ $('match').onclick=()=>{
  try{const {missing,extra}=RateProof.compareETH(report,$('packet').value);
  x('compareMsg',t('缺少应付金额 '+missing+' 笔，额外金额 '+extra+' 笔。仅比对数值与出现次数。',missing+' expected amounts missing, '+extra+' extra. Amount counts only.'))}
  catch(e){x('compareMsg',msg(e.message))}
+};
+let lastAsset='RPL';
+$('asset').addEventListener('change',()=>{
+ const token=$('asset').value;
+ if(token===lastAsset)return;
+ lastAsset=token;
+ $('dp').value=token==='ETH'?'18':token==='RPL'?'2':'6';
+ $('rates').value='month,rate\n';
+ invalidate();
+ x('sourceNote',t('已清除旧汇率。请复核明细币种并输入新汇率。','Prices cleared. Verify the payout units and enter new rates.'));
+});
+$('safeReport').onclick=()=>{
+ if(report)download(JSON.stringify(RateProof.feedback(report),null,2),'RateProof-counts.json','application/json');
 };
 setLang();example('gmc');

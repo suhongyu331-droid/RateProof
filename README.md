@@ -1,5 +1,9 @@
 # RateProof
 
+**Version 0.3** · ETH, RPL, USDC and USDT. Choose a single asset and enter an independent monthly USD price. Stablecoin mode allows up to six decimal places and never assumes a dollar peg. Changing the asset clears prices. Replace the sample rows before checking your own batch.
+
+**Feedback privacy** · Use the synthetic ETH test or choose **Counts only** to export a JSON summary with row counts and issue counts. Review it before sharing. Never post payroll, payout addresses, identifiers or regular CSV/JSON exports.
+
 Check a USD-denominated payout list against one separately approved monthly price **before** a payment is signed. The offline tool flags a stale month, a wrong amount, repeated IDs, and offsetting errors without asking for a wallet. It runs locally in a recent browser, in English or Simplified Chinese. A command-line version uses the same engine.
 
 **[Download the single-file demo](./RateProof.html)** · Open the file locally. On GitHub, choose **Download raw file** on its file page. No account, extension or package install is needed to run it.
@@ -40,7 +44,7 @@ node check-batch.cjs 2026-11 RPL 2 months.txt report.txt
 node check-batch.cjs 2026-11 ETH 18 eth-rates.txt eth-drafts.txt eth-values.json
 ```
 
-The CLI prints the audit to stdout and a summary to stderr. Exit codes are 0 for an arithmetic match, 1 for exceptions and 2 for unsupported batch input. Both supplied cases deliberately exit 1. The suite includes 26 tests, plus 5,700 deterministic comparisons against Python Decimal. A passing test suite cannot substitute for payment review.
+The CLI prints the audit to stdout and a summary to stderr. Exit codes are 0 for an arithmetic match, 1 for exceptions and 2 for unsupported batch input. Both supplied cases deliberately exit 1. The suite includes 31 tests, plus 5,700 deterministic comparisons against Python Decimal. A passing test suite cannot substitute for payment review.
 
 ## Reusing a sheet
 

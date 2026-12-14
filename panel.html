@@ -38,14 +38,14 @@ details{margin:16px 0;padding:17px 23px}summary{font-weight:650;cursor:pointer;u
 <div class="sources" id="refs"><a href="https://dao.rocketpool.net/t/gmc-2026-11-01-2026-11-30-treasury-report/4192/2" target="_blank" rel="noopener noreferrer" data-en="November correction ↗">11 月更正 ↗</a><a href="https://dao.rocketpool.net/t/gmc-2026-09-01-2026-09-30-treasury-report/4111" target="_blank" rel="noopener noreferrer" data-en="September rate ↗">9 月汇率 ↗</a><button class="linkbtn" id="fix"></button></div>
 </section>
 </div>
-<section class="box"><div class="row between"><h2 id="tableTitle"></h2><div class="buttons"><button id="filter"></button><button id="export" data-en="Export CSV ↓">导出 CSV ↓</button><button id="json" data-en="Exact JSON ↓">精确 JSON ↓</button></div></div>
+<section class="box"><div class="row between"><h2 id="tableTitle"></h2><div class="buttons"><button id="safeReport" data-en="Counts only ↓">仅导出统计 ↓</button><button id="filter"></button><button id="export" data-en="Export CSV ↓">导出 CSV ↓</button><button id="json" data-en="Exact JSON ↓">精确 JSON ↓</button></div></div>
 <div class="scroll" role="region" aria-labelledby="tableTitle" tabindex="0"><table><thead><tr id="thead"></tr></thead><tbody id="body"></tbody></table></div>
-<p class="under" id="details"></p>
+<p class="under" id="details"></p><p class="help" data-en="Counts only omits dates, assets, amounts and IDs. Review before sharing. CSV and JSON contain line data.">统计文件不含日期、币种、金额和行号。分享前请检查。CSV 和 JSON 明细含原始业务信息。</p>
 </section></div>
 <details id="inputs"><summary data-en="Batch settings and source rows">批次参数与原始记录</summary>
 <p class="small" data-en="Use a separate, approved USD rate for the whole batch. Paste 4 columns from a sheet, one asset per run. Only use non-sensitive row IDs. Never paste keys or recovery phrases.">用独立核准的批次汇率，勿从行日期推导。每次仅核对一种资产。可直接从表格粘贴四列，只用脱敏行号，不填密钥或助记词。</p>
-<div class="form"><label><span data-en="Batch month">批次月份</span><input id="batch" type="text" placeholder="YYYY-MM"></label><label><span data-en="Payout asset">付款资产</span><select id="asset"><option>RPL</option><option>ETH</option></select></label><label><span data-en="Token decimal places (0–18)">代币结算小数位（0–18）</span><input id="dp" type="text" inputmode="numeric" maxlength="2"></label></div>
-<div class="raw"><label><span data-en="Month, USD per token">月份，代币美元单价</span><textarea id="rates" spellcheck="false"></textarea></label>
+<div class="form"><label><span data-en="Batch month">批次月份</span><input id="batch" type="text" placeholder="YYYY-MM"></label><label><span data-en="Payout asset">付款资产</span><select id="asset"><option>RPL</option><option>ETH</option><option>USDC</option><option>USDT</option></select></label><label><span data-en="Token decimal places (0–18)">代币结算小数位（0–18）</span><input id="dp" type="text" inputmode="numeric" maxlength="2"></label></div>
+<p id="policy" class="help" data-en="Use an approved USD price for this asset. USDC and USDT use up to 6 decimal places here. No fixed dollar peg is assumed.">请填写该币种核准的美元单价。USDC 和 USDT 在此最多保留 6 位小数，不默认等于 1 美元。</p><div class="raw"><label><span data-en="Month, USD per token">月份，代币美元单价</span><textarea id="rates" spellcheck="false"></textarea></label>
 <label><span data-en="Row ID, pricing date, USD, draft token amount">唯一行号，定价日期，美元金额，拟付代币数</span><textarea spellcheck="false" id="lines"></textarea></label></div>
 <div class="row upload">
 <input id="localFile" type="file" hidden accept=".csv,.tsv,.txt" aria-label="Local payout rows">
@@ -62,7 +62,7 @@ details{margin:16px 0;padding:17px 23px}summary{font-weight:650;cursor:pointer;u
 <details><summary data-en="How to read this report">核对口径与限制</summary>
 <p data-en="Each positive USD line is divided by the approved price. Round half up once per line at the selected precision using integers. The gap is expected minus draft. Compare the separate totals for underpayments and overpayments. A zero net gap can conceal errors.">每行正数美元金额除以独立核准的单价，用整数运算在指定小数位四舍五入。差额等于应付减拟付。少付与多付分开累计，净差额为零也可能存在错误。</p>
 <p class="under" data-en="Invalid records and all instances of a repeated ID are excluded. Other-month matches are clues at the selected precision. Use a separate run for a legitimate historical price lock. These checks cannot authenticate the approved budget, rate, addresses or transfers.">无效记录及重复行号的所有记录都剔除。其他月份命中只表示舍入后相符，合法的历史锁价请单独分批核验。工具无法证明预算、汇率、地址或转账真实有效。</p></details>
-</main><footer><span class="mono">RateProof / 0.2</span> &nbsp; <span data-en="Independent prototype. No wallet access, transfers or automatic uploads. Review exceptions with the payment owner.">独立原型。不连接钱包、不转账、不自动上传。异常项请由付款负责人复核。</span></footer>
+</main><footer><span class="mono">RateProof / 0.3</span> &nbsp; <span data-en="Independent prototype. No wallet access, transfers or automatic uploads. Review exceptions with the payment owner.">独立原型。不连接钱包、不转账、不自动上传。异常项请由付款负责人复核。</span></footer>
 <script>
 /*__CORE__*/
 </script>

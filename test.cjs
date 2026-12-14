@@ -42,3 +42,9 @@ test('exact character-sensitive rates and large token amounts',()=>{
 test('batch month, asset and input sizes are bounded',()=>{
  a.throws(()=>go({batch:'2026-11-03'}));a.throws(()=>go({asset:'ETH2'}));a.throws(()=>one('x'.repeat(200001)));
 });
+
+test('no implied USDC peg',()=>a.equal(go({asset:'USDC',dp:6,rates:'2026-11,0.99',lines:'x,2026-11,99,100'}).issues,0));
+test('USDT one micro-unit',()=>a.equal(go({asset:'USDT',dp:6,rates:'2026-11,1',lines:'x,2026-11,10,9.999999'}).short,'0.000001'));
+test('reject unsupported stablecoin precision',()=>a.throws(()=>go({asset:'USDC',dp:7}),/STABLE_DP/));
+test('counts do not expose sample data',()=>a.deepEqual(require('./core').feedback(go()),{version:'0.3',rows:1,review:1,excluded:0,flags:{MONTH:1,LOW:1}}));
+test('exclude confidential invalid input from feedback',()=>a.ok(!JSON.stringify(require('./core').feedback(one('personal-ref,hidden,private,secret'))).includes('personal-ref')));

@@ -3,7 +3,7 @@
 const {readFileSync}=require('node:fs'),{check,audit,compareETH}=require('./core');
 try {
   const [batch,asset,digits,ratefile,linefile,amountfile,...extra]=process.argv.slice(2);
-  if (!linefile||!/^(?:[0-9]|1[0-8])$/.test(digits)||extra.length)throw Error('Usage: node check-batch.cjs YYYY-MM RPL|ETH places rates.txt rows.txt [value-list.json]');
+  if (!linefile||!/^(?:[0-9]|1[0-8])$/.test(digits)||extra.length)throw Error('Usage: node check-batch.cjs YYYY-MM RPL|ETH|USDC|USDT places rates.txt rows.txt [value-list.json]');
   const read=s=>readFileSync(s,'utf8').replace(/^\uFEFF/,'');
   const report=check({batch,asset,dp:Number(digits),rates:read(ratefile),lines:read(linefile)});
   let review=report.issues>0;

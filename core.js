@@ -66,10 +66,11 @@ const RateProof = (() => {
     return (2n*a+b)/(2n*b);
   }
   function check(o) {
-    if(!['ETH','RPL'].includes(o.asset))fail('ASSET');
+    if(!['ETH','RPL','USDC','USDT'].includes(o.asset))fail('ASSET');
     if(!Number.isInteger(o.dp)||o.dp<0||o.dp>18)fail('PRECISION');
     if(!/^\d{4}-\d{2}$/.test(o.batch))fail('BATCH');
     const batch=month(o.batch), dp=o.dp;
+    if(['USDC','USDT'].includes(o.asset)&&dp>6)fail('STABLE_DP');
     const rates=new Map();
     for (const {cells:[m,v]} of read(o.rates,['month','rate'])){
       if(month(m)!==m||rates.has(m))fail('RATE');
@@ -130,6 +131,12 @@ const RateProof = (() => {
       x.flags.includes('DATE')?'[invalid]':x.date,r.batch,x.usd,r.asset,r.rate,r.dp,x.draft,x.due,x.gap,x.flags.join('|')||'MATCH',x.matches.join('|')]);
     return [head,...data].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n')+'\r\n';
   }
-  return {check,compareETH,audit};
+  function feedback(r){
+    // Allowlist only counts. Never interpolate fields from a pasted row.
+    const codes=['ID','DUP','DATE','MONTH','USD','DRAFT','LOW','HIGH','ROUNDS_ZERO'];
+    const counts=codes.map(c=>[c,r.rows.filter(x=>x.flags.includes(c)).length]).filter(x=>x[1]);
+    return {version:'0.3',rows:r.n,review:r.issues,excluded:r.excluded,flags:Object.fromEntries(counts)};
+  }
+  return {check,compareETH,audit,feedback};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=RateProof;
