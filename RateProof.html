@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'; connect-src 'none'; object-src 'none'">
+<title>RateProof · Payout review</title>
+<style>
+:root{--ink:#142d30;--mint:#adf1cd;--good:#096951;--muted:#52696c;--line:#d6dedb;--paper:#f3f5f1;--warn:#913a16;--orange:#ffd3a4;--mono:ui-monospace,Consolas,"Courier New",monospace}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif} main,nav,footer{max-width:1180px;margin:0 auto;padding:0 30px}header{background:#fff;border-bottom:1px solid var(--line)}
+nav,.row,.tools,.brand,.buttons{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{height:72px;justify-content:space-between}.brand{font-weight:760;font-size:22px;letter-spacing:-.8px;gap:9px}.small,small{font-size:13px;color:var(--muted)}.mono,code,td.num{font:14px/1.5 var(--mono);font-variant-numeric:tabular-nums}a{color:var(--good);text-underline-offset:3px}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border-radius:8px;background:#fff;border:1px solid #c7d5d1;padding:9px 14px;font-weight:600;font-size:14px}button:hover{background:#edf5ed;border-color:#7a9e91}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus,select:focus,textarea:focus{outline:3px solid #50b996;outline-offset:2px}.primary{background:var(--ink);color:#fff;border-color:var(--ink)}.primary:hover{background:#245154}.local:before{content:"";display:inline-block;width:8px;height:8px;border-radius:100%;background:#24a47a;margin-right:8px}
+h1,h2,h3,p{margin:0}h1{font-weight:680;letter-spacing:-.03em;font-size:clamp(26px,3.4vw,40px);line-height:1.22;margin:9px 0}h2{font-size:18px;letter-spacing:-.2px}h3{font-size:15px}.caption,.tag{font:600 12px/1.5 var(--mono);letter-spacing:1.1px}.caption{color:var(--good)}.title{padding:34px 0 22px;justify-content:space-between;align-items:flex-end}.tools{gap:7px}.tag{display:inline-block;border-radius:6px;padding:5px 9px;background:#e4ede7;color:var(--good);letter-spacing:.3px}.tag.review{color:var(--warn);background:#ffead6}.tag.clean{background:#d9f4e6;color:#045339}
+.grid{display:grid;grid-template-columns:.96fr 1.38fr;gap:18px}section,details,.metrics{background:white;border:1px solid var(--line);border-radius:15px;min-width:0}section{padding:24px}.hero{color:white;background:#113639;position:relative;border:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:28px}.hero small{color:#c7dad5}.hero .tag{background:#ffdfb9;color:#71350d}.hero .clean{background:var(--mint);color:var(--good)}.big{font:600 clamp(36px,4vw,52px)/1.22 var(--mono);letter-spacing:-2px;color:var(--orange);word-break:break-all;margin:4px 0}.hero.ok .big{color:var(--mint)}.hero-btm{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:15px;border-top:1px solid #ffffff3d}.hero-btm strong{display:block;font:600 18px/1.45 var(--mono);overflow-wrap:anywhere}
+.between{justify-content:space-between}.bars{display:grid;gap:17px;margin:21px 0}.track{background:#edf1ef;height:13px;margin-top:7px;border-radius:3px;overflow:hidden}.track div{height:100%;border-radius:3px;background:#17765e}.track .draft{background:repeating-linear-gradient(120deg,#55777a,#55777a 5px,#68898a 5px,#68898a 8px)}.barNum{font:600 17px var(--mono);overflow-wrap:anywhere}.note{background:#f0f5f2;padding:13px 15px;border-radius:8px;font-size:14px;overflow-wrap:anywhere}.note.warn{background:#fff2e5;color:#713b19}.box{margin-top:17px}.box>.row{margin-bottom:12px}.scroll{overflow-x:auto}table{width:100%;min-width:690px;border-collapse:collapse;font-size:14px;text-align:left;white-space:nowrap}th{font-size:12px;font-weight:550;color:var(--muted);background:#f4f7f6}td,th{padding:11px 12px;border-bottom:1px solid #e1e8e4}.num{text-align:right}.status{color:var(--warn);font-weight:600}.good{color:var(--good)}.under{margin-top:14px;color:var(--muted);font-size:13px}.sources{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:14px 0 0;font-size:13px}.sources a{white-space:nowrap}.buttons{gap:7px}
+details{margin:16px 0;padding:17px 23px}summary{font-weight:650;cursor:pointer;user-select:none}details[open]>summary{margin-bottom:12px}.form{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:16px 0}.raw{display:grid;grid-template-columns:1fr 2fr;gap:16px}label{display:block;font-size:13px;font-weight:620;min-width:0}input,select,textarea{display:block;margin-top:6px;border-radius:6px;border:1px solid #c3d5d0;background:#fcfdfc;font:14px/1.5 var(--mono);width:100%;padding:9px 10px;min-width:0}select{height:42px}textarea{height:126px;resize:vertical;white-space:pre;overflow:auto;tab-size:4}fieldset{border:0;padding:0;margin:0}#err,#compareMsg{overflow-wrap:anywhere;margin-top:12px;font-size:14px;font-weight:600;color:var(--warn)}[hidden]{display:none!important}.check{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:14px}.check .right{margin-left:auto}footer{padding-bottom:36px;margin-top:22px;color:var(--muted);font-size:13px}.linkbtn{border:0;text-decoration:underline;text-underline-offset:3px;color:var(--good);padding:9px;background:transparent}#dirty{background:#fff2e5;padding:15px;border-radius:8px;margin-bottom:10px;color:#77390b}
+@media(max-width:780px){.grid,.raw{grid-template-columns:1fr}.grid{gap:12px}.title{padding:22px 0 15px}section,details{padding:17px}main,nav,footer{padding-left:15px;padding-right:15px}.hero{gap:18px}.form{grid-template-columns:1fr 1fr}.form label:last-child{grid-column:1/-1}nav{height:62px}.brand{font-size:20px}.local{display:none}button{padding:9px 11px}.check .right{margin-left:0}.title .tools{margin-top:3px}.hero-btm strong{font-size:16px}.sources{gap:5px 12px}.row{gap:8px}}
+@media print{header button,.buttons,.tools,details,#editBtn,footer .mono{display:none!important}.grid{grid-template-columns:1fr 1fr}.hero{background:white;color:black;border:1px solid #ccc}.hero .big,.hero small{color:black}.scroll{overflow:visible}table{min-width:0;font-size:10px;white-space:normal}td,th{padding:4px}.num{font-size:10px!important}section{break-inside:avoid}.box{break-inside:auto}tr{break-inside:avoid}}
+.upload{margin:13px 0 0;gap:7px}.upload button{font-size:13px;padding:7px 11px}.upload .small{flex:1;min-width:150px}
+.help{font-size:13px;color:var(--muted);margin-top:8px}#err:empty,#compareMsg:empty{display:none}
+.hero-btm{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .long{font-size:clamp(21px,2.1vw,28px);letter-spacing:-1px}.hero-btm strong.long{font-size:15px}
+.status{white-space:normal;min-width:145px}.scroll{max-height:460px}thead th{position:sticky;top:0;z-index:1}.scroll:focus-visible{outline:2px solid var(--good)}
+.box .buttons button{font-size:13px;padding:7px 11px}button:disabled{opacity:.58;cursor:default}summary{line-height:1.45}
+.row .barNum{max-width:100%}.tag{max-width:100%}#sourceNote{padding-top:7px}.linkbtn{padding:5px}
+@media(max-width:460px){.hero-btm strong{font-size:15px}.hero .long{font-size:21px}.hero-btm strong.long{font-size:13px}.buttons{gap:6px}.box .buttons button{padding:7px 9px}.box>.row{gap:9px}.scroll{border-right:1px solid #d9e2de}}
+@media print{.scroll{max-height:none;overflow:visible}.status{min-width:0}details,button{display:none!important}}
+</style></head><body>
+<header><nav><div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#123c3b"/><path d="M9 10h18M9 17h11M9 24h5" stroke="#effaf6" stroke-width="2.8"/><path d="m18 23 4 4 7-10" fill="none" stroke="#95f6c5" stroke-width="2.7"/></svg>RateProof</div><div class="tools"><span class="local small" data-en="Offline · No wallet">离线计算 · 无需钱包</span><button id="lang">English</button></div></nav></header>
+<main>
+<div class="row title"><div><div class="caption">TREASURY OPERATIONS &nbsp; / &nbsp; 01</div><h1 data-en="Payout checks before signing">付款前汇率核对</h1><p id="intro" class="small"></p></div><div class="tools"><button id="demo" data-en="GMC case">GMC 案例</button><button id="eth" data-en="ETH test">ETH 测试</button><button class="primary" id="editBtn" data-en="Check my batch">核对我的批次</button></div></div>
+<div id="dirty" hidden data-en="Inputs changed. Run the check to see a new report.">输入有变动。请重新核对后再查看结果。</div>
+<div id="view">
+<div class="grid">
+<section class="hero" id="hero"><div class="row between"><span class="tag" id="verdict"></span><span class="mono" id="period"></span></div>
+<div><small id="key"></small><div class="big" id="gap"></div><small id="sub"></small></div>
+<div class="hero-btm"><div><small data-en="Shortfalls">少付合计</small><strong id="short"></strong></div><div><small data-en="Overages">多付合计</small><strong id="over"></strong></div></div></section>
+<section><div class="row between"><h2 data-en="Draft vs expected">拟付与应付对比</h2><span class="mono" id="unit"></span></div>
+<div class="bars"><div><div class="row between"><span class="small" id="draftLabel"></span><span class="barNum" id="draft"></span></div><div class="track"><div class="draft" id="bar1"></div></div></div>
+<div><div class="row between"><span class="small" data-en="Expected at the batch rate">按批次汇率重算</span><span class="barNum" id="due"></span></div><div class="track"><div id="bar2"></div></div></div></div>
+<p class="note" id="reason"></p>
+<div class="sources" id="refs"><a href="https://dao.rocketpool.net/t/gmc-2026-11-01-2026-11-30-treasury-report/4192/2" target="_blank" rel="noopener noreferrer" data-en="November correction ↗">11 月更正 ↗</a><a href="https://dao.rocketpool.net/t/gmc-2026-09-01-2026-09-30-treasury-report/4111" target="_blank" rel="noopener noreferrer" data-en="September rate ↗">9 月汇率 ↗</a><button class="linkbtn" id="fix"></button></div>
+</section>
+</div>
+<section class="box"><div class="row between"><h2 id="tableTitle"></h2><div class="buttons"><button id="filter"></button><button id="export" data-en="Export CSV ↓">导出 CSV ↓</button><button id="json" data-en="Exact JSON ↓">精确 JSON ↓</button></div></div>
+<div class="scroll" role="region" aria-labelledby="tableTitle" tabindex="0"><table><thead><tr id="thead"></tr></thead><tbody id="body"></tbody></table></div>
+<p class="under" id="details"></p>
+</section></div>
+<details id="inputs"><summary data-en="Batch settings and source rows">批次参数与原始记录</summary>
+<p class="small" data-en="Use a separate, approved USD rate for the whole batch. Paste 4 columns from a sheet, one asset per run. Only use non-sensitive row IDs. Never paste keys or recovery phrases.">用独立核准的批次汇率，勿从行日期推导。每次仅核对一种资产。可直接从表格粘贴四列，只用脱敏行号，不填密钥或助记词。</p>
+<div class="form"><label><span data-en="Batch month">批次月份</span><input id="batch" type="text" placeholder="YYYY-MM"></label><label><span data-en="Payout asset">付款资产</span><select id="asset"><option>RPL</option><option>ETH</option></select></label><label><span data-en="Token decimal places (0–18)">代币结算小数位（0–18）</span><input id="dp" type="text" inputmode="numeric" maxlength="2"></label></div>
+<div class="raw"><label><span data-en="Month, USD per token">月份，代币美元单价</span><textarea id="rates" spellcheck="false"></textarea></label>
+<label><span data-en="Row ID, pricing date, USD, draft token amount">唯一行号，定价日期，美元金额，拟付代币数</span><textarea spellcheck="false" id="lines"></textarea></label></div>
+<div class="row upload">
+<input id="localFile" type="file" hidden accept=".csv,.tsv,.txt" aria-label="Local payout rows">
+<button id="loadRows" data-en="Import payout rows">导入付款明细</button>
+<button id="template" data-en="Sample CSV ↓">下载 CSV 示例 ↓</button>
+<span id="sourceNote" role="status" class="small"></span></div>
+<p class="help" data-en="UTF-8 CSV or TSV. Use YYYY-MM or YYYY-MM-DD and plain decimals. No currency signs or thousands separators. Exact headers allow reordering and extra columns. Limit 500 lines and 200 KB.">支持 UTF-8 CSV 或 TSV，日期为 YYYY-MM 或 YYYY-MM-DD。用普通小数，不用货币符号或千分位。使用示例表头可调换列序并附加其他列。限 500 行、200 KB。</p>
+<div class="check"><button class="primary" id="run" data-en="Run checks ↑">开始核对 ↑</button><button id="clear" data-en="Clear entries">清空输入</button><span class="small right" data-en="Changes are held in this tab only.">数据仅在当前页面处理。</span></div>
+<div role="alert" id="err"></div></details>
+<details id="wei" hidden><summary data-en="Optional ETH check · compare a local value list in wei">可选 ETH 检查 · 比对本地批次的 wei 金额</summary>
+<p class="small" data-en="Paste a redacted JSON value list in the sample format. Checks the count of each expected amount, even when totals match. Only mainnet native ETH values as wei strings, one per row, with empty call data. Recipients, approvals and chain inclusion are not checked.">粘贴按样例格式脱敏的 JSON 金额清单。即使总额一致，也会比较每一种应付金额的笔数。仅支持以太坊主网原生 ETH，每行一笔，wei 为整数字符串、调用数据为空。不核验收款人、授权或链上状态。</p>
+<textarea id="packet" spellcheck="false" aria-label="JSON in wei" placeholder='{"chainId":"1","transactions":[{"value":"1000000000000000"}]}'></textarea>
+<div class="check"><button id="match" data-en="Compare amounts">核对金额</button></div><p id="compareMsg" role="status"></p></details>
+<details><summary data-en="How to read this report">核对口径与限制</summary>
+<p data-en="Each positive USD line is divided by the approved price. Round half up once per line at the selected precision using integers. The gap is expected minus draft. Compare the separate totals for underpayments and overpayments. A zero net gap can conceal errors.">每行正数美元金额除以独立核准的单价，用整数运算在指定小数位四舍五入。差额等于应付减拟付。少付与多付分开累计，净差额为零也可能存在错误。</p>
+<p class="under" data-en="Invalid records and all instances of a repeated ID are excluded. Other-month matches are clues at the selected precision. Use a separate run for a legitimate historical price lock. These checks cannot authenticate the approved budget, rate, addresses or transfers.">无效记录及重复行号的所有记录都剔除。其他月份命中只表示舍入后相符，合法的历史锁价请单独分批核验。工具无法证明预算、汇率、地址或转账真实有效。</p></details>
+</main><footer><span class="mono">RateProof / 0.2</span> &nbsp; <span data-en="Independent prototype. No wallet access, transfers or automatic uploads. Review exceptions with the payment owner.">独立原型。不连接钱包、不转账、不自动上传。异常项请由付款负责人复核。</span></footer>
+<script>
+/* RateProof, local payout arithmetic. Decimal input only. No network or signing layer. */
+'use strict';
+const RateProof = (() => {
+  const MAX_ROWS = 500, MAX_BYTES = 200000;
+  const pow = n => 10n ** BigInt(n);
+  function fail(message){ throw Error(message) }
+  function decimal(s, n, positive=false){
+    if(typeof s !== 'string' || !/^(?:0|[1-9]\d{0,17})(?:\.\d{1,18})?$/.test(s))fail('NUMBER');
+    const [whole, frac=''] = s.split('.');
+    if (frac.slice(n).replace(/0/g,'')) fail('PRECISION');
+    const amount=BigInt(whole+frac.slice(0,n).padEnd(n,'0'));
+    if(positive && amount===0n) fail('ZERO');
+    return amount;
+  }
+  function fixed(x,n) {
+    const a=(x<0n?-x:x).toString().padStart(n+1,'0');
+    return (x<0n?'-':'')+(n ? a.slice(0,-n)+'.'+a.slice(-n) : a);
+  }
+  function month(s) {
+    const m=/^([12]\d{3})-(0[1-9]|1[0-2])(?:-(0[1-9]|[12]\d|3[01]))?$/.exec(s);
+    if (!m || (m[3]&&Number(m[3])>new Date(Date.UTC(+m[1],+m[2],0)).getUTCDate())) fail('DATE');
+    return s.slice(0,7);
+  }
+  // Single-line fields only. Keep the source line number, reject a partial or malformed row.
+  function splitLine(line,sep){
+    const out=[]; let part='',inside=false,closed=false;
+    for(let i=0;i<line.length;i++){
+      const c=line[i];
+      if(inside){
+        if(c!=='"')part+=c;
+        else if(line[i+1]==='"'){part+='"';i++}
+        else{inside=false;closed=true}
+      }else if(c===sep){out.push(part.trim());part='';closed=false}
+      else if(c==='"'&&!closed&&!part){inside=true}
+      else if(closed||c==='"')fail('COLUMNS');
+      else part+=c;
+    }
+    if(inside)fail('COLUMNS');
+    out.push(part.trim());return out;
+  }
+  function read(raw,names){
+    if(typeof raw!=='string'||raw.length>MAX_BYTES)fail('SIZE');
+    const lines=raw.replace(/^\uFEFF/,'').split(/\r\n?|\n/).map((line,i)=>({line,i:i+1})).filter(v=>v.line.trim());
+    if(!lines.length)fail('EMPTY');
+    const sep=lines[0].line.includes('\t')?'\t':',';
+    for(const row of lines) {
+      if(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(row.line))fail('COLUMNS');
+      row.cells=splitLine(row.line,sep);
+      if(row.cells.length>50)fail('COLUMNS');
+    }
+    const head=lines[0].cells.map(x=>x.toLowerCase());
+    if(names.every(s=>head.includes(s))){
+      if(names.some(s=>head.indexOf(s)!==head.lastIndexOf(s)))fail('COLUMNS');
+      lines.shift();
+      for(const row of lines){
+        if(row.cells.length!==head.length)fail('COLUMNS');
+        row.cells=names.map(s=>row.cells[head.indexOf(s)]);
+      }
+    }else if(lines.some(r=>r.cells.length!==names.length))fail('COLUMNS');
+    if(!lines.length)fail('EMPTY');
+    if(lines.length>MAX_ROWS)fail('SIZE');
+    return lines;
+  }
+  function calc(usdCents, rate, dp) {
+    const a=usdCents*pow(dp+12), b=100n*rate;
+    return (2n*a+b)/(2n*b);
+  }
+  function check(o) {
+    if(!['ETH','RPL'].includes(o.asset))fail('ASSET');
+    if(!Number.isInteger(o.dp)||o.dp<0||o.dp>18)fail('PRECISION');
+    if(!/^\d{4}-\d{2}$/.test(o.batch))fail('BATCH');
+    const batch=month(o.batch), dp=o.dp;
+    const rates=new Map();
+    for (const {cells:[m,v]} of read(o.rates,['month','rate'])){
+      if(month(m)!==m||rates.has(m))fail('RATE');
+      rates.set(m,decimal(v,12,true));
+    }
+    if (!rates.has(batch))fail('NO_RATE');
+    const rate=rates.get(batch);
+    const data=read(o.lines,['id','date','usd','draft']);
+    const seen=new Map();
+    for (const {cells:[id]} of data)seen.set(id.toLowerCase(),(seen.get(id.toLowerCase())||0)+1);
+    let usd=0n, due=0n, stated=0n, short=0n, over=0n, excluded=0;
+    const rows=data.map(({i,cells:[id,date,dollars,draft]})=>{
+      const flags=[];
+      const result={i,id,date,flags,matches:[],usd:null,draft:null,due:null,gap:null};
+      if(!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,47}$/.test(id))flags.push('ID');
+      if(seen.get(id.toLowerCase())>1)flags.push('DUP');
+      try{if(month(date)!==batch)flags.push('MONTH')}catch{flags.push('DATE')}
+      let u,x;
+      try{u=decimal(dollars,2,true)}catch{flags.push('USD')}
+      try{x=decimal(draft,dp)}catch{flags.push('DRAFT')}
+      if(flags.some(f=>f!=='MONTH')){excluded++;return result}
+      const y=calc(u,rate,dp), delta=y-x;
+      usd+=u; due+=y; stated+=x;
+      if(y===0n)flags.push('ROUNDS_ZERO');
+      if(delta>0n){flags.push('LOW'); short+=delta}
+      if(delta<0n){flags.push('HIGH'); over-=delta}
+      if(delta!==0n)for(const [m,v] of rates)if(m!==batch&&calc(u,v,dp)===x)result.matches.push(m);
+      return {...result,usd:fixed(u,2),draft:fixed(x,dp),due:fixed(y,dp),gap:fixed(delta,dp)};
+    });
+    const issues=rows.filter(r=>r.flags.length).length;
+    return {batch,asset:o.asset,dp,rate:fixed(rate,12).replace(/\.?0+$/,''),rows,issues,excluded,
+      n:rows.length,usd:fixed(usd,2),due:fixed(due,dp),draft:fixed(stated,dp),
+      short:fixed(short,dp),over:fixed(over,dp),gap:fixed(due-stated,dp)};
+  }
+  // Off-chain comparison of value multiplicities only. Never evaluates recipient, bytecode, calls, or authority.
+  function compareETH(report,raw) {
+    if(report.asset!=='ETH'||report.excluded)fail('SCOPE');
+    if(typeof raw!=='string'||raw.length>MAX_BYTES)fail('SIZE');
+    let obj; try {obj=JSON.parse(raw)}catch{fail('JSON')}
+    if(!obj||!['1',1].includes(obj.chainId)||!Array.isArray(obj.transactions)||
+        obj.transactions.length===0||obj.transactions.length>MAX_ROWS)fail('SCOPE');
+    const counts=new Map();
+    const add=(s,n)=>counts.set(s,(counts.get(s)||0)+n);
+    for(const r of report.rows)add(String(decimal(r.due,18)),1);
+    for(const t of obj.transactions){
+      if(!t||typeof t.value!=='string'||!/^(0|[1-9]\d{0,77})$/.test(t.value)||BigInt(t.value)>=2n**256n||
+          ![null,undefined,'','0x'].includes(t.data)||t.contractMethod!=null||t.contractInputsValues!=null||
+          (t.operation!=null&&![0,'0'].includes(t.operation)))fail('SCOPE');
+      add(t.value,-1);
+    }
+    let missing=0,extra=0;
+    for (const v of counts.values()){if(v>0)missing+=v;else extra-=v}
+    return {missing,extra};
+  }
+  function audit(r){
+    const head=['source_line','ref','row_date','batch','usd','asset','policy_rate','precision','draft','expected','expected_minus_draft','flags','other_matching_months'];
+    const data=r.rows.map(x=>[x.i,/^[A-Za-z0-9][A-Za-z0-9_.-]{0,47}$/.test(x.id)?x.id:'[invalid]',
+      x.flags.includes('DATE')?'[invalid]':x.date,r.batch,x.usd,r.asset,r.rate,r.dp,x.draft,x.due,x.gap,x.flags.join('|')||'MATCH',x.matches.join('|')]);
+    return [head,...data].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n')+'\r\n';
+  }
+  return {check,compareETH,audit};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=RateProof;
+
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let en=location.hash==='#en'||(location.hash!=='#zh'&&!/^zh/i.test(navigator.language)), mode='gmc', report=null, filtered=false;
+let revision=0;
+const t=(cn,eng)=>en?eng:cn;
+const x=(id,v)=>$(id).textContent=v;
+const fieldIDs=['batch','rates','asset','dp','lines'];
+const msgs={
+ ID:['行号无效','Invalid ID'],DUP:['行号重复','Duplicate ID'],DATE:['日期无效','Bad date'],USD:['美元金额无效','Invalid USD'],DRAFT:['数量或精度无效','Invalid amount / precision'],
+ LOW:['少付','Short'],HIGH:['多付','Excess'],MONTH:['月份不符','Wrong month'],ROUNDS_ZERO:['舍入为零','Rounds to zero'],
+ BATCH:['批次月份应为 YYYY-MM','Batch must be YYYY-MM'],COLUMNS:['列数或分隔符有误，请按示例粘贴。','Column or delimiter error. Use the sample layout.'],
+ NUMBER:['请核对汇率格式','Check the price format'],ZERO:['单价必须为正数','Rate must be positive'],PRECISION:['精度有误。单价至多 12 位小数，结算精度 0–18。','Check precision. Price up to 12 decimals, token precision 0–18.'],
+ RATE:['月份重复或格式错误','Duplicate or invalid rate month'],NO_RATE:['缺少批次月份的汇率','No rate for batch month'],SIZE:['输入过长或超过 500 行','Input too long or more than 500 rows'],EMPTY:['缺少输入数据','Missing data'],
+ JSON:['JSON 格式错误','Invalid JSON'],SCOPE:['仅支持无剔除行的 ETH 批次及样例格式的主网原生金额清单。','Requires a complete ETH batch and a mainnet native value list in the supported format.']
+};
+const msg=k=>msgs[k]?.[en?1:0]||t('输入不受支持','Unsupported input');
+const setLang=()=>{
+ document.documentElement.lang=en?'en':'zh-CN';
+ document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.cn===undefined)el.dataset.cn=el.textContent;el.textContent=t(el.dataset.cn,el.dataset.en)});
+ x('lang',t('English','中文'));
+};
+function example(which){
+ if(mode==='custom'&&$('lines').value.trim()&&!confirm(t('将用示例覆盖当前输入，继续吗？','Replace the current rows with a sample?')))return;
+ revision++; x('sourceNote','');
+ const eth=which==='eth',fix=which==='fixed';
+ const data=eth?{batch:'2026-11',asset:'ETH',dp:18,rates:'month,rate\n2026-10,2500\n2026-11,2000',
+ lines:'id,date,usd,draft\nA1,2026-11-08,100,0.049999999999999999\nA2,2026-11-08,50,0.025000000000000001\nA3,2026-11-08,25,0.0125'}:
+ {batch:'2026-11',asset:'RPL',dp:2,rates:'month,rate\n2026-09,1.77\n2026-10,1.73\n2026-11,1.36',
+ lines:'id,date,usd,draft\nGMC-01,'+(fix?'2026-11,197.35,145.11':'2026-09,197.35,111.50')};
+ fieldIDs.forEach(id=>$(id).value=data[id]);
+ $('packet').value=eth?'{"chainId":"1","transactions":[{"value":"49999999999999999"},{"value":"25000000000000001"},{"value":"12500000000000000"}]}':'';
+ mode=which;run(false);
+}
+function fmt(v){
+ if(v==null)return '—';
+ const [left,right]=v.split('.');
+ return left.replace(/\B(?=(?:\d{3})+$)/g,',')+(right===undefined?'':'.'+right);
+}
+function td(row,value,cl=''){const cell=document.createElement('td');cell.className=cl;cell.textContent=value;row.appendChild(cell)}
+function render(){
+ if(!report)return;
+ const r=report, hist=mode==='gmc', corrected=mode==='fixed', gross=r.n-r.excluded;
+ const units=r.asset;
+ x('intro',hist?t('Rocket Pool GMC · 2026 年 11 月公开更正复算，非链上回执。','Rocket Pool GMC · Reconstruction of the Nov 2026 correction from published figures.'):
+ corrected?t('假设更正后重算，仅演示，不代表已补发。','Hypothetical corrected line. No subsequent payment is asserted.'):
+ mode==='eth'?t('模拟批次 · 两笔各差 1 wei，净额仍为零。汇率为演示假设。','Synthetic ETH batch · Two opposite 1 wei errors. Rates are illustrative.'):
+ t('自定义核对 · 仅使用输入数据，未向外部查询。','Custom review · No external lookups.'));
+ $('hero').classList.toggle('ok',!r.issues);$('verdict').className='tag '+(r.issues?'review':'clean');
+ x('verdict',r.issues?t(r.issues+' 行待复核','Review '+r.issues+' / '+r.n):t('算术相符','Arithmetic matches'));
+ x('period',r.batch+'  /  '+units);x('key',t('净差额（应付 − 表中金额）','Net gap (expected − entered)'));
+ function amount(s,sign=false){
+   if(!gross)return '—';
+   const val=BigInt(s.replace('.',''));
+   const prefix=sign&&val>0n?'+':'';
+   const wei=val*10n**BigInt(18-r.dp);
+   if(units==='ETH'&&val!==0n&&wei>-1000000000000n&&wei<1000000000000n)return prefix+fmt(String(wei))+' wei';
+   return prefix+fmt(units==='ETH'&&s.includes('.')?s.replace(/\.?0+$/,''):s);
+ }
+ x('gap',amount(r.gap,true));
+ x('sub',r.excluded?t('已剔除 '+r.excluded+' 行，合计不完整',r.excluded+' excluded · Partial totals only'):t('计算 '+gross+' 行 · 小数位 '+r.dp,gross+' included · '+r.dp+' decimal places'));
+ for (const id of ['over','short'])x(id,amount(r[id]));
+ for (const id of ['gap','over','short'])$(id).classList.toggle('long',$(id).textContent.length>13);
+ for (const id of ['due','draft'])x(id,gross?fmt(r[id]):'—');
+ x('unit',units+'  ·  $'+fmt(r.rate));x('draftLabel',hist?t('报告记录的已付数量','Reported payment'):t('原表拟付数量','Draft amount'));
+ const a=BigInt(r.draft.replace('.','')),b=BigInt(r.due.replace('.','')),max=(a>b?a:b)||1n;
+ $('bar1').style.width=Number(a*10000n/max)/100+'%';$('bar2').style.width=Number(b*10000n/max)/100+'%';
+ $('reason').classList.toggle('warn',r.issues>0);
+ x('reason',hist?t('197.35 美元按 9 月单价 1.77 折算为 111.50 RPL，按 11 月单价 1.36 应为 145.11 RPL。','The $197.35 stipend gives 111.50 RPL at September’s $1.77 rate and 145.11 RPL at November’s $1.36 rate.'):
+ corrected?t('将定价月份改为 11 月并重算，原差额消失。','Using November for both the row and the batch resolves the arithmetic discrepancy.'):
+ r.excluded?t('请先处理所有剔除项。不要把部分合计当作完整批次。','Resolve every excluded row. Totals cover only included lines.'):
+ r.issues?t('逐项检查定价月份和数量。相反方向的差额会互相抵消。','Check each pricing month and amount. Opposite errors can offset each other.'):
+ t('每行月份和金额均符合输入的规则。请独立核实汇率来源和收款人。','Rows agree with the supplied policy. Verify rate source and recipients separately.'));
+ $('refs').hidden=!(hist||corrected);x('fix',hist?t('查看校正示例 →','Try correction →'):t('还原公开案例','Restore original'));
+ x('tableTitle',t('逐行核对','Line review')+' · '+r.n);
+ const h=$('thead');h.replaceChildren();[t('行号','Line ID'),t('定价日期','Rate date'),'USD',t('表中数量','Entered'),t('应付数量','Expected'),t('差额','Gap'),t('核对结果','Checks')].forEach((v,i)=>{const el=document.createElement('th');el.textContent=v;if(i>=2&&i<=5)el.className='num';h.appendChild(el)});
+ x('filter',filtered?t('显示全部','Show all'):t('仅看异常','Issues only'));$('filter').disabled=!r.issues;
+ const body=$('body');body.replaceChildren();
+ for (const d of r.rows){
+   if(filtered&&!d.flags.length)continue;
+   const tr=document.createElement('tr');td(tr,(d.flags.includes('ID')?'#'+d.i:d.id),'mono');td(tr,d.flags.includes('DATE')?'—':d.date);
+   for(const k of ['usd','draft','due','gap'])td(tr,fmt(d[k]),'num'+(k==='gap'&&d.flags.length?' status':''));
+   let note=d.flags.map(msg).join(' · ')||t('相符','Match');
+   if(d.matches.length)note+=t(' · 金额也符合 ',' · Fits ')+d.matches.slice(0,3).join(', ')+(d.matches.length>3?' …':'');
+   td(tr,note,d.flags.length?'status':'good');body.appendChild(tr);
+ }
+ x('details',t('纳入的美元合计 $','Included USD $')+fmt(r.usd)+t('。表中代币单位为 ',' · Token amounts in ')+r.asset+t('。按行四舍五入。导出包含全部行，长小数建议用 JSON 保存。',' · Half-up per row. Exports include all rows. Prefer JSON for exact decimals.'));
+ $('wei').hidden=r.asset!=='ETH';$('view').hidden=false;$('dirty').hidden=true;
+}
+function invalidate(){
+ revision++;x('sourceNote','');
+ report=null;mode='custom';$('view').hidden=true;$('dirty').hidden=false;
+ $('wei').hidden=true;x('intro','');x('err','');x('compareMsg','');$('packet').value='';
+}
+function run(jump){
+ filtered=false;x('err','');x('compareMsg','');
+ const cfg=Object.fromEntries(fieldIDs.map(id=>[id,$(id).value]));
+ try{
+   if(!/^(?:[0-9]|1[0-8])$/.test(cfg.dp))throw Error('PRECISION');
+   cfg.dp=Number(cfg.dp);report=RateProof.check(cfg);render();if(jump)window.scrollTo(0,0);
+ }catch(e){invalidate();$('inputs').open=true;x('err',msg(e.message))}
+}
+$('lang').onclick=()=>{en=!en;setLang();render();x('compareMsg','');if(!report&&$('err').textContent)run(false)};
+$('demo').onclick=()=>example('gmc');$('eth').onclick=()=>example('eth');
+$('fix').onclick=()=>example(mode==='fixed'?'gmc':'fixed');
+$('filter').onclick=()=>{filtered=!filtered;render()};
+$('editBtn').onclick=()=>{$('inputs').open=true;$('inputs').scrollIntoView();$('lines').focus();$('lines').select()};
+fieldIDs.forEach(id=>$(id).addEventListener('input',invalidate));
+$('run').onclick=()=>run(true);
+$('clear').onclick=()=>{for(const id of ['lines','rates','batch'])$(id).value='';invalidate();$('batch').focus()};
+function download(data,name,mime){
+ const url=URL.createObjectURL(new Blob([data],{type:mime+';charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function stem(){return 'RateProof-'+mode+'-'+report.batch+'-'+report.asset}
+$('export').onclick=()=>{if(report)download(RateProof.audit(report),stem()+'.csv','text/csv')};
+$('json').onclick=()=>{if(report)download(JSON.stringify({sample:mode,report},null,2),stem()+'.json','application/json')};
+$('template').onclick=()=>download('id,date,usd,draft\r\nexample-01,2026-11,197.35,111.50\r\n','RateProof-example-RPL.csv','text/csv');
+$('loadRows').onclick=()=>$('localFile').click();
+$('localFile').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ const seq=++revision;
+ try{
+   if(file.size>200000||!/\.(csv|tsv|txt)$/i.test(file.name))throw Error();
+   const raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+   if(seq!==revision)return;
+   if(!raw.trim()||raw.includes('\u0000'))throw Error();
+   if(mode==='custom'&&$('lines').value.trim()&&!confirm(t('覆盖当前付款明细？','Replace the current payout rows?')))return;
+   $('lines').value=raw;invalidate();
+   x('sourceNote',t('已载入。核对批次单价后点击“开始核对”。','Rows loaded. Check the price before running.'));
+ }catch{if(seq===revision){invalidate();x('err',t('无法导入。请选择 200 KB 内、UTF-8 编码的 CSV、TSV 或 TXT。原输入已保留。','Import failed. Choose a UTF-8 CSV, TSV or TXT up to 200 KB. Previous entries retained.'))}}
+};
+$('packet').oninput=()=>x('compareMsg','');
+$('match').onclick=()=>{
+ if(!report)return;
+ try{const {missing,extra}=RateProof.compareETH(report,$('packet').value);
+ x('compareMsg',t('缺少应付金额 '+missing+' 笔，额外金额 '+extra+' 笔。仅比对数值与出现次数。',missing+' expected amounts missing, '+extra+' extra. Amount counts only.'))}
+ catch(e){x('compareMsg',msg(e.message))}
+};
+setLang();example('gmc');
+
+</script>
+</body></html>
